@@ -1,0 +1,30 @@
+name: TypeScript CI
+
+on:
+  push:
+    branches: [ "main" ]  # Triggers when you push to the main branch
+  pull_request:
+    branches: [ "main" ]  # Triggers for pull requests targeting main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4  # Clones your code onto the runner
+
+    - name: Set up Node.js
+      uses: actions/setup-node@v4  # Installs Node.js and npm
+      with:
+        node-version: '20'  # You can specify 18, 20, or 22
+        cache: 'npm'       # Automatically caches dependencies for faster runs
+
+    - name: Install dependencies
+      run: npm install      # Installs all packages in package.json
+
+    - name: Build TypeScript
+      run: npm run build    # Compiles your TS code to JS
+
+    - name: Run Tests
+      run: npm test         # Optional: Runs your test suite if defined

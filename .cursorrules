@@ -1,0 +1,1 @@
+"Always refer to schema.sql for database types. When writing registeration logic, remember that users are split into auth.users (Supabase) and public.users (our table). Use camelCase for frontend and snake_case for database columns."
